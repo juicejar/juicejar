@@ -1,8 +1,11 @@
 // Writes llms.txt: everything an AI needs to add JuiceJar to someone's game.
 import { exportName } from './bundle.mjs'
 
-const setting = ([key, { value, min, max, about }]) =>
-  `  - ${key}: ${about}. Default ${JSON.stringify(value)}${min === undefined ? '' : `, from ${min} to ${max}`}.`
+// One setting in one sentence. The hints for code editors say the same.
+export const explain = ({ value, min, max, about }) =>
+  `${about}. Default ${JSON.stringify(value)}${min === undefined ? '' : `, from ${min} to ${max}`}.`
+
+const setting = ([key, param]) => `  - ${key}: ${explain(param)}`
 
 export function guideForAi({ effects, repo }) {
   const [owner, name] = repo?.split('/') ?? []

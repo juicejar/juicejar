@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { banner, bundle } from './bundle.mjs'
 import { guideForAi } from './guide.mjs'
+import { hintsForEditors } from './types.mjs'
 
 const root = new URL('../', import.meta.url)
 const read = (path) => readFile(new URL(path, root), 'utf8')
@@ -48,6 +49,8 @@ export async function build(out) {
   await save('sources.js', `export default ${JSON.stringify(sources, null, 1)}\n`)
   await save('bundle.js', await read('scripts/bundle.mjs'))
   const { effects } = await import(`${pathToFileURL(join(out, 'juicejar.js'))}?${Date.now()}`)
+  await save('juicejar.d.ts', banner(sources) + hintsForEditors({ adapter: 'canvas', effects }))
+  await save('juicejar-three.d.ts', banner(sources) + hintsForEditors({ adapter: 'three', effects }))
   await save('llms.txt', guideForAi({ effects, repo: sources.repo }))
   return { effects: effects.length, repo: sources.repo }
 }

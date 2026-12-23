@@ -4,7 +4,7 @@ JuiceJar is a free, dependency-free library of game-feel effects for browser gam
 
 ## Commands
 
-- `npm test` runs everything. The 3D tests are skipped unless Three.js is there: `npm install --no-save three@0.187.0`
+- `npm test` runs everything. The tests for 3D and for the editor hints are skipped unless Three.js and TypeScript are there: `npm install --no-save three@0.187.0 typescript@6.0.3`
 - `npm start` builds the website and shows it on http://localhost:4173. Reload to see changes.
 - `npm run build` writes `dist/`. Never edit `dist/` or commit it.
 
@@ -19,6 +19,7 @@ Plain Node 22 or newer. Do not add dependencies or a bundler.
 | `src/effects/*.js` | One effect per file. Only numbers, only imports `../core.js` |
 | `scripts/bundle.mjs` | Joins parts into one file. Runs in Node and on the website |
 | `scripts/guide.mjs` | Writes `llms.txt`, the guide for AI tools |
+| `scripts/types.mjs` | Writes the `.d.ts` files, the hints that code editors show while you type |
 | `site/` | The website. `game.js` doubles as an example of a real game using the library |
 
 `docs/design.md` explains why. The most important rule: **an effect never draws and never touches the page.** It returns what things look like after `t` milliseconds.
@@ -26,7 +27,7 @@ Plain Node 22 or newer. Do not add dependencies or a bundler.
 ## Adding or changing an effect
 
 1. Start from `src/effects/_template.js`. Read `CONTRIBUTING.md` for everything `frame` can return.
-2. The website, the library files and `llms.txt` pick it up by themselves. Do not register it anywhere.
+2. The website, the library files, the editor hints and `llms.txt` pick it up by themselves. Do not register it anywhere.
 3. Add it to the table in `README.md` and remove it from `docs/wanted.md` if it is listed there.
 4. Run `npm test`, then look at it with `npm start`. The test cannot tell whether it feels good.
 
@@ -44,6 +45,8 @@ Good game feel is quick at the start and soft at the end. Use `ease.out` for thi
 ## Changing the core or an adapter
 
 Write the failing test first. Keep the public names stable: `createJuice`, `createCanvasJuice`, `createThreeJuice`, `play`, `update`, `draw`, `sprite`, `render`, `look`, `clear`, `calm`. Games already use them.
+
+Describe everything new in `scripts/types.mjs` too. The test finds a forgotten function, but not a forgotten option.
 
 ## Raising the version
 

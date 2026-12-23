@@ -10,10 +10,16 @@
     "url": "git+https://github.com/juicejar/juicejar.git"
   },
   "engines": { "node": ">=22" },
-  "files": ["dist/juicejar.js", "dist/juicejar-three.js", "src"],
+  "files": ["dist/juicejar.js", "dist/juicejar.d.ts", "dist/juicejar-three.js", "dist/juicejar-three.d.ts", "src"],
   "exports": {
-    ".": "./dist/juicejar.js",
-    "./three": "./dist/juicejar-three.js"
+    ".": {
+      "types": "./dist/juicejar.d.ts",
+      "default": "./dist/juicejar.js"
+    },
+    "./three": {
+      "types": "./dist/juicejar-three.d.ts",
+      "default": "./dist/juicejar-three.js"
+    }
   },
   "scripts": {
     "test": "node --test",
