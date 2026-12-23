@@ -21,6 +21,7 @@ Plain Node 22 or newer. Do not add dependencies or a bundler.
 | `scripts/guide.mjs` | Writes `llms.txt`, the guide for AI tools |
 | `scripts/types.mjs` | Writes the `.d.ts` files, the hints that code editors show while you type |
 | `site/` | The website. `game.js` doubles as an example of a real game using the library |
+| `site/mcp.js` | Answers AI tools at one web address (MCP server), with the same texts as the website. It keeps nothing. Cloudflare runs it, `wrangler.jsonc` is its settings file |
 
 `docs/design.md` explains why. The most important rule: **an effect never draws and never touches the page.** It returns what things look like after `t` milliseconds.
 

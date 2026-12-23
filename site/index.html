@@ -115,6 +115,16 @@
           </div>
         </div>
       </div>
+      <!-- Hidden until the address below is online. Then take out the word "hidden". -->
+      <div class="connect" id="connect" hidden>
+        <h3>Or connect your AI once</h3>
+        <p>Then you can ask it “show me the JuiceJar effects” or “add the explosion to my game”. There is nothing to sign in to.</p>
+        <dl class="recipes">
+          <div><dt>Claude Code</dt><dd><code>claude mcp add --transport http juicejar https://mcp.juicejar.workers.dev</code></dd></div>
+          <div><dt>Claude</dt><dd><span>Open <a href="https://claude.ai/customize/connectors">your connectors</a>, press Add, then Add custom connector. Paste <code>https://mcp.juicejar.workers.dev</code> and pick No sign-in.</span></dd></div>
+          <div><dt>Cursor</dt><dd><span>Put this in <code>.cursor/mcp.json</code>: <code>{ "mcpServers": { "juicejar": { "url": "https://mcp.juicejar.workers.dev" } } }</code></span></dd></div>
+        </dl>
+      </div>
       <div class="mix">
         <div>
           <h3>What goes well together</h3>

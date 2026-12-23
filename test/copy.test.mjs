@@ -31,7 +31,7 @@ const { effects } = await load('juicejar.js')
 const read = (file) => readFileSync(file, 'utf8').replaceAll('\r\n', '\n')
 const texts = { 'README.md': read(new URL('../README.md', import.meta.url)), 'llms.txt': read(join(site, 'llms.txt')) }
 const codeIn = (text) => [...text.matchAll(/```js\n([\s\S]*?)```/g)].map(([, code]) => code)
-const defaults = (effect) => Object.fromEntries(Object.entries(effect.params).map(([key, { value }]) => [key, value]))
+const pick = (effect) => ({ effect, values: Object.fromEntries(Object.entries(effect.params).map(([key, { value }]) => [key, value])) })
 
 // What every game brings along. This one only writes down what it is asked to do.
 function pretendGame(engine, log) {
@@ -108,7 +108,7 @@ test('every copy starts with its version, its license and where it came from', (
     assert.equal(wholeLibrary(engine).split('\n')[0] + '\n', line, `the button that copies ${file}`)
     assert.equal(wholeLibrary(engine), read(join(site, file)), `the button must copy exactly what is in ${file}`)
     for (const effect of effects) {
-      const code = codeIn(promptForAi(effect, defaults(effect), engine)).at(-1)
+      const code = codeIn(promptForAi([pick(effect)], engine)).at(-1)
       assert.equal(code.split('\n')[0] + '\n', line, `Copy for AI, ${effect.name}, ${engine}`)
     }
   }
@@ -124,12 +124,19 @@ for (const engine of ['canvas', 'three']) {
   }
 
   test(`${engine}: Copy code runs exactly as it is written`, options, async () => {
-    for (const effect of effects) await works(example(effect, defaults(effect), engine), engine, effect.name)
+    for (const effect of effects) await works(example([pick(effect)], engine), engine, effect.name)
+  })
+
+  test(`${engine}: one example can show all effects at once`, options, async () => {
+    const code = example(effects.map(pick), engine)
+    assert.equal(code.match(new RegExp(create, 'g')).length, 2, 'one import and one juice object, however many effects')
+    assert.equal(code.match(/^juice\.play\(/gm).length, effects.length)
+    await works(code, engine, 'all effects')
   })
 
   test(`${engine}: Copy for AI also works in a game that is one HTML file`, options, async () => {
     for (const effect of effects) {
-      const message = promptForAi(effect, defaults(effect), engine)
+      const message = promptForAi([pick(effect)], engine)
       assert.match(message, /one HTML file.*<script type="module">.*"export"/, 'the AI must know where the code goes')
       const [use, code] = codeIn(message)
       const together = `${code}\n${use.replace(/^import .*\n/, '')}`

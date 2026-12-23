@@ -116,6 +116,8 @@ pre { margin: 0; background: var(--soft); border-radius: 16px; padding: 18px 20p
 .ways > div { display: grid; gap: 16px; align-content: start }
 ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; max-width: 60ch }
 ol li::marker { font-family: 'Bagel Fat One', system-ui, sans-serif }
+.connect { margin-top: 64px; display: grid; gap: 14px }
+.connect code { font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); border-radius: 8px; padding: 3px 8px; overflow-wrap: anywhere }
 .mix { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px 64px }
 .mix > div { display: grid; gap: 14px; align-content: start }
 .recipes { margin: 0; border-bottom: 2px solid var(--line) }

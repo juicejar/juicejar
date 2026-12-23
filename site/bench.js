@@ -19,6 +19,7 @@ export function startBench({ onCopy }) {
   ]))
   let chosen = effects[0]
   let engine = 'canvas'
+  const picks = () => [{ effect: chosen, values: values.get(chosen.name) }]
 
   const stage = createStage(find('#stage'))
   const still = matchMedia('(prefers-reduced-motion: reduce)')
@@ -110,7 +111,7 @@ export function startBench({ onCopy }) {
   }
 
   function changed() {
-    find('#example').textContent = example(chosen, values.get(chosen.name), engine)
+    find('#example').textContent = example(picks(), engine)
     replay()
   }
 
@@ -126,11 +127,11 @@ export function startBench({ onCopy }) {
   for (const input of document.querySelectorAll('input[name="engine"]')) {
     input.addEventListener('change', () => {
       engine = input.value
-      find('#example').textContent = example(chosen, values.get(chosen.name), engine)
+      find('#example').textContent = example(picks(), engine)
     })
   }
-  find('#copy-ai').addEventListener('click', (event) => onCopy(event.currentTarget, promptForAi(chosen, values.get(chosen.name), engine)))
-  find('#copy-code').addEventListener('click', (event) => onCopy(event.currentTarget, example(chosen, values.get(chosen.name), engine)))
+  find('#copy-ai').addEventListener('click', (event) => onCopy(event.currentTarget, promptForAi(picks(), engine)))
+  find('#copy-code').addEventListener('click', (event) => onCopy(event.currentTarget, example(picks(), engine)))
 
   let width = 0
   new ResizeObserver(() => {

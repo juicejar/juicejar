@@ -1,8 +1,7 @@
 // Writes the hints that code editors show while you type: juicejar.d.ts and juicejar-three.d.ts.
 // The effects describe themselves, so a new effect needs no work here.
 // The rest is written by hand. When the core or an adapter changes, change it here too.
-import { exportName } from './bundle.mjs'
-import { explain } from './guide.mjs'
+import { explain, exportName } from './bundle.mjs'
 
 const CORE = `/** A place in your game, in pixels. y points down. */
 export interface Point {

@@ -1,15 +1,10 @@
 // Writes llms.txt: everything an AI needs to add JuiceJar to someone's game.
-import { exportName } from './bundle.mjs'
-
-// One setting in one sentence. The hints for code editors say the same.
-export const explain = ({ value, min, max, about }) =>
-  `${about}. Default ${JSON.stringify(value)}${min === undefined ? '' : `, from ${min} to ${max}`}.`
+import { explain, exportName, homeOf } from './bundle.mjs'
 
 const setting = ([key, param]) => `  - ${key}: ${explain(param)}`
 
 export function guideForAi({ effects, repo }) {
-  const [owner, name] = repo?.split('/') ?? []
-  const home = repo ? `https://${owner.toLowerCase()}.github.io/${name}/` : './'
+  const home = repo ? homeOf(repo) : './'
   return `# JuiceJar
 
 Free effects that make browser games feel good. MIT license, no dependencies, one file.

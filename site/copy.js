@@ -1,11 +1,13 @@
-// Everything the Copy buttons put on the clipboard.
-import { banner, bundle, exportName } from './bundle.js'
+// Everything the Copy buttons put on the clipboard. The MCP server gives AI tools the same texts.
+import { banner, bundle, explain, exportName, homeOf } from './bundle.js'
 import sources from './sources.js'
 
 const ENGINES = {
   canvas: { name: 'Canvas 2D', file: 'juicejar.js', create: 'createCanvasJuice', adapter: sources.canvas },
   three: { name: 'Three.js', file: 'juicejar-three.js', create: 'createThreeJuice', adapter: sources.three },
 }
+
+export const projects = Object.keys(ENGINES)
 
 export const repoLink = sources.repo ? `https://github.com/${sources.repo}` : null
 
@@ -15,7 +17,7 @@ export const wholeLibrary = (engine) => copyOf(engine, sources.effects)
 
 const usesTarget = (effect) => effect.demo === 'jump' || effect.name === 'hit-flash'
 
-function playLine(effect, values, engine) {
+function playLine({ effect, values }, engine) {
   const changed = Object.entries(values).filter(([key, value]) => value !== effect.params[key]?.value)
   const three = engine === 'three'
   const place = usesTarget(effect)
@@ -27,11 +29,13 @@ function playLine(effect, values, engine) {
 }
 
 // The short example under the stage. It runs as it is: the game only brings its own parts, like ctx and drawGame.
-export function example(effect, values, engine) {
+// picks is a list of { effect, values }.
+export function example(picks, engine) {
   const { file, create } = ENGINES[engine]
-  const name = exportName(effect.name)
+  const names = picks.map(({ effect }) => exportName(effect.name)).join(', ')
+  const plays = picks.map((pick) => playLine(pick, engine)).join('\n')
   if (engine === 'three') {
-    return `import { ${create}, ${name} } from './${file}'
+    return `import { ${create}, ${names} } from './${file}'
 
 const juice = ${create}({ THREE, scene, camera })
 
@@ -47,9 +51,9 @@ function loop(now) {
 renderer.setAnimationLoop(loop)
 
 // when it happens
-${playLine(effect, values, engine)}`
+${plays}`
   }
-  const drawing = usesTarget(effect)
+  const drawing = picks.some(({ effect }) => usesTarget(effect))
     ? `() => {
     drawGame(ctx)
     // draw the target like this, so it can move.
@@ -57,7 +61,7 @@ ${playLine(effect, values, engine)}`
     juice.sprite(ctx, enemy, enemy.x, enemy.y, (ctx) => drawEnemy(ctx))
   }`
     : '() => drawGame(ctx)'
-  return `import { ${create}, ${name} } from './${file}'
+  return `import { ${create}, ${names} } from './${file}'
 
 const juice = ${create}()
 
@@ -74,37 +78,43 @@ function loop(now) {
 requestAnimationFrame(loop)
 
 // when it happens
-${playLine(effect, values, engine)}`
+${plays}`
 }
 
-// One message with everything an AI needs, so it works in any chat, even without internet.
-export function promptForAi(effect, values, engine) {
+// One message with everything an AI needs. With the code in it, it works in any chat, even without internet.
+// Without the code it is short, for an AI that can download the file.
+export function promptForAi(picks, engine, { withCode = true } = {}) {
   const { name, file } = ENGINES[engine]
-  const code = copyOf(engine, { [effect.name]: sources.effects[effect.name] })
-  const settings = Object.entries(effect.params).map(([key, { about }]) => `- ${key}: ${about}`).join('\n')
-  return `Add the "${effect.title}" effect from JuiceJar to my ${name} game.
-JuiceJar is a small free library (MIT license). The full code is below, so there is nothing to install.
-
-1. Save the code at the end as ${file} next to my game's code. Copy it exactly, including the first line, and don't rewrite it. If JuiceJar is already in my game, only add the ${exportName(effect.name)} part to it.
-2. If my game is one HTML file, or I may open it with a double-click, the browser won't load a second file. Then put the code at the top of my game's own script instead, and leave out the import from './${file}'. If that script is not a <script type="module">, also leave out every "export". If a name is now used twice, rename the one in my game.
-3. Connect it once: create one juice object, call juice.update() every frame and move the game with the time it gives back, and wrap my drawing in ${engine === 'three' ? 'juice.render()' : 'juice.draw()'}. If my game already has a loop, use that one. If JuiceJar is already connected, skip this.
-4. Play the effect at the moment it belongs to in my game. If you're not sure which moment, ask me.
-5. Don't change how my game plays, only how it feels.
-
-How it is used, with the settings I picked:
-
-\`\`\`js
-${example(effect, values, engine)}
-\`\`\`
-
-Settings:
-${settings}
+  const effects = picks.map(({ effect }) => effect)
+  const titles = effects.map(({ title }) => `"${title}"`).join(', ')
+  const parts = effects.map((effect) => exportName(effect.name)).join(', ')
+  const settings = effects.map((effect) => `${exportName(effect.name)}:\n${Object.entries(effect.params).map(([key, setting]) => `- ${key}: ${explain(setting)}`).join('\n')}`).join('\n\n')
+  const get = withCode
+    ? `Save the code at the end as ${file} next to the game's code. Copy it exactly, including the first line, and don't rewrite it. If JuiceJar is already in the game, only add what is new: ${parts}.`
+    : `Download ${homeOf(sources.repo)}${file} and save it next to the game's code. Don't rewrite it. If the game already has this file, replace it.`
+  const code = withCode ? `
 
 ${file}:
 
 \`\`\`js
-${code}\`\`\`
-`
+${copyOf(engine, Object.fromEntries(effects.map((effect) => [effect.name, sources.effects[effect.name]])))}\`\`\`
+` : ''
+  return `Add ${effects.length === 1 ? `the ${titles} effect` : `these effects`} from JuiceJar to the ${name} game${effects.length === 1 ? '' : `: ${titles}`}.
+JuiceJar is a small free library (MIT license). ${withCode ? 'The full code is below, so there is nothing to install.' : 'It is one file, so there is nothing to install.'}
+
+1. ${get}
+2. If the game is one HTML file, or people may open it with a double-click, the browser won't load a second file. Then put the code at the top of the game's own script instead, and leave out the import from './${file}'. If that script is not a <script type="module">, also leave out every "export". If a name is now used twice, rename the one in the game.
+3. Connect it once: create one juice object, call juice.update() every frame and move the game with the time it gives back, and wrap the drawing in ${engine === 'three' ? 'juice.render()' : 'juice.draw()'}. If the game already has a loop, use that one. If JuiceJar is already connected, skip this.
+4. Play each effect at the moment it belongs to in the game. If you're not sure which moment, ask.
+5. Don't change how the game plays, only how it feels.
+
+How it is used:
+
+\`\`\`js
+${example(picks, engine)}
+\`\`\`
+
+Settings of ${settings}${code}`
 }
 
 // For people who want to make a new effect with their AI.

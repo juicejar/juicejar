@@ -1,0 +1,6 @@
+// Cloudflare reads this to put the MCP server online. The name must be the same as in Cloudflare, or its build fails.
+{
+  "name": "mcp",
+  "main": "dist/mcp.js",
+  "compatibility_date": "2026-12-23"
+}
