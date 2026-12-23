@@ -1,6 +1,6 @@
 # How JuiceJar is designed
 
-JuiceJar is a free library of effects that make browser games feel good to play: shakes, freezes, explosions, coins. It is for people who build games with AI tools and for developers who want better feedback without learning animation.
+JuiceJar is a free library of effects for games, websites and videos: shakes, freezes, explosions, coins. It is for people who build with AI tools and for developers who want better feedback without learning animation.
 
 ## What it has to do
 

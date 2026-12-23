@@ -7,7 +7,7 @@ export function guideForAi({ effects, repo }) {
   const home = repo ? homeOf(repo) : './'
   return `# JuiceJar
 
-Free effects that make browser games feel good. MIT license, no dependencies, one file.
+Free effects for games, websites and videos. MIT license, no dependencies, one file.
 
 - Canvas 2D games: ${home}juicejar.js
 - Three.js games: ${home}juicejar-three.js (WebGLRenderer, Three.js r160 or newer)

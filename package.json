@@ -1,7 +1,7 @@
 {
   "name": "juicejar",
   "version": "0.2.0",
-  "description": "Free effects that make browser games feel good. Canvas and Three.js, no dependencies.",
+  "description": "Free effects for games, websites and videos. See each one before you pick it. Then copy it or hand it to your AI.",
   "type": "module",
   "license": "MIT",
   "keywords": ["game", "juice", "game-feel", "screen-shake", "hit-stop", "particles", "canvas", "threejs", "vibe-coding"],

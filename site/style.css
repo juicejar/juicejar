@@ -126,6 +126,14 @@ ol li::marker { font-family: 'Bagel Fat One', system-ui, sans-serif }
 .recipes dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0 22px }
 .recipes a { padding-block: 10px; text-underline-offset: 4px }
 
+#made .buttons { margin-top: 28px }
+#made .small { margin-top: 12px }
+#made-list { margin: 28px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px }
+#made-list:empty { display: none }
+#made-list li { position: relative; display: grid; gap: 4px; align-content: start; padding: 16px 20px; border-radius: 20px; background: #2b0f35; overflow-wrap: anywhere }
+#made-list a { font: 400 22px/1.15 'Bagel Fat One', system-ui, sans-serif; text-underline-offset: 4px }
+#made-list a::after { content: ''; position: absolute; inset: 0 } /* the whole card opens the link */
+
 .mango { background: var(--mango); color: var(--on-mango) }
 .add { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 44px 72px; align-items: end }
 .add ol { margin-block: 26px }

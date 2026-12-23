@@ -1,10 +1,10 @@
 # JuiceJar
 
-Free effects that make browser games feel good.
+Free effects for games, websites and videos. See each one before you pick it. Then copy it or hand it to your AI.
 
 ![The same small game, first plain and then with JuiceJar effects switched on](docs/preview.gif)
 
-**[Play with all the effects](https://juicejar.github.io/juicejar/)**, change them, then copy them into your game, website or video, or hand them to your AI.
+**[Play with all the effects](https://juicejar.github.io/juicejar/)** and change them until they feel right.
 
 - Works with Canvas 2D and Three.js games, on websites and in videos
 - One file, no dependencies, 9 to 11 KB zipped
@@ -138,4 +138,4 @@ Every effect is one small file, and your name goes next to it on the website. Yo
 
 ## License
 
-[MIT](LICENSE). Use it in any game, free or paid. The effects in this project always stay free.
+[MIT](LICENSE). Use it in any game, website or video, free or paid. The effects in this project always stay free.

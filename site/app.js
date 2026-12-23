@@ -2,6 +2,7 @@ import { effects } from './juicejar.js'
 import { startBench } from './bench.js'
 import { copyText, repoLink, starterPrompt, wholeLibrary } from './copy.js'
 import { startGame } from './game.js'
+import { made } from './made.js'
 import { startThreeDemo } from './three-demo.js'
 
 const find = (selector) => document.querySelector(selector)
@@ -59,17 +60,24 @@ find('#copy-website').addEventListener('click', (event) => onCopy(event.currentT
 find('#copy-starter').addEventListener('click', (event) => onCopy(event.currentTarget, starterPrompt()))
 find('#manual-close').addEventListener('click', () => find('#manual').close())
 
-const makers = [...new Set(effects.map((effect) => effect.author))].filter((author) => author !== 'juicejar')
-if (makers.length) {
-  find('#makers').replaceChildren(...makers.map((author) => {
-    const item = document.createElement('li')
-    const link = document.createElement('a')
-    link.href = `https://github.com/${encodeURIComponent(author)}`
-    link.textContent = author
-    item.append(link)
-    return item
-  }))
+// Titles and names come from other people, so they only ever go in as text.
+const fillList = (list, entries) => find(list).replaceChildren(...entries.map(({ title, link, more }) => {
+  const item = document.createElement('li')
+  const open = document.createElement('a')
+  open.href = link
+  open.textContent = title
+  item.append(open)
+  if (more) item.append(more)
+  return item
+}))
+
+if (made.length) {
+  find('#made-count').textContent = `${made.length === 1 ? '1 project' : `${made.length} projects`} so far. Yours could be next.`
+  fillList('#made-list', made.map(({ title, link, maker, kind }) => ({ title, link, more: `a ${kind} by ${maker}` })))
 }
+
+const makers = [...new Set(effects.map((effect) => effect.author))].filter((author) => author !== 'juicejar')
+if (makers.length) fillList('#makers', makers.map((author) => ({ title: author, link: `https://github.com/${encodeURIComponent(author)}` })))
 
 const scene = find('#scene')
 new IntersectionObserver(([entry], observer) => {

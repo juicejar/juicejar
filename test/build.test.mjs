@@ -48,6 +48,13 @@ test('two effects may use the same helper names inside', async () => {
   assert.equal(lib.two.frame().shapes[0].text, 'two')
 })
 
+test('the website, the README and npm say in the same words what JuiceJar is', () => {
+  const [, headline, line] = read('site/index.html').match(/<h1>(.+)<\/h1>\s*<p>(.+)<\/p>/)
+  const words = `${headline}. ${line}`
+  assert.equal(JSON.parse(read('package.json')).description, words)
+  assert.ok(read('README.md').split(/\r?\n/).includes(words), `the README does not say: ${words}`)
+})
+
 test('the build makes a website and all library files', async () => {
   const out = join(folder, 'dist')
   await build(out)

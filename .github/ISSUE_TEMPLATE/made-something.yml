@@ -1,0 +1,42 @@
+name: I made something with JuiceJar
+description: Show your game, website or video on the JuiceJar website.
+title: "Made with JuiceJar: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Great that you made something! A person opens your link first. If all is well, your project gets its place on the [website](https://juicejar.github.io/juicejar/#made), with the name you give here.
+
+        Everybody can read what you write in this form.
+  - type: input
+    id: project
+    attributes:
+      label: What is it called?
+      description: At most 40 letters.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Where can people open it?
+      description: A link that starts with https:// and works for everybody, without a login.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: maker
+    attributes:
+      label: Who made it?
+      description: Your name, a nickname or your GitHub name. At most 40 letters.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options:
+        - Game
+        - Website
+        - Video
+    validations:
+      required: true

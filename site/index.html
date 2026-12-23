@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>JuiceJar</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free effects that make browser games feel good: explosions, screen shake, hit stop, coins and more. For Canvas and Three.js. Copy them into your game or hand them to your AI.">
+<meta name="description" content="Free effects for games, websites and videos: explosions, screen shake, hit stop, coins and more. See each one before you pick it. Then copy it or hand it to your AI.">
 <meta name="theme-color" content="#ffc22e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Ccircle cx='20' cy='25' r='18' fill='%23ff8f1f'/%3E%3Cellipse cx='26' cy='6' rx='8' ry='4' transform='rotate(-28 26 6)' fill='%233fae4a'/%3E%3Cellipse cx='14' cy='23' rx='2.6' ry='4' fill='%2335133f'/%3E%3Cellipse cx='26' cy='23' rx='2.6' ry='4' fill='%2335133f'/%3E%3Cpath d='M15 31q5 4 10 0' fill='none' stroke='%2335133f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,8 +30,8 @@
 <main id="top">
   <section class="hero wide">
     <div class="hero-words">
-      <h1>Free effects that make your game feel good</h1>
-      <p>It's the same game either way. Flip the switch and feel the difference.</p>
+      <h1>Free effects for games, websites and videos</h1>
+      <p>See each one before you pick it. Then copy it or hand it to your AI.</p>
     </div>
     <div class="cabinet">
       <div class="deck">
@@ -40,7 +40,7 @@
           <span class="track"><span class="knob-dot"></span></span>
           <span class="lever-text">Juice is <span id="juice-state">on</span></span>
         </label>
-        <p>Move with your mouse, your finger or the arrow keys.</p>
+        <p>Flip the switch and feel the difference. Move with your mouse, your finger or the arrow keys.</p>
         <button id="pause" class="quiet">Pause</button>
       </div>
       <canvas id="game" tabindex="0" role="application" aria-label="Brick breaker game. Move with the left and right arrow keys."></canvas>
@@ -144,6 +144,18 @@
     </div>
   </section>
 
+  <section class="band grape" id="made">
+    <div class="wide">
+      <h2>Made with JuiceJar</h2>
+      <p class="lead" id="made-count">Nobody has sent in a project yet. Yours could be the first one here.</p>
+      <ul id="made-list"></ul>
+      <div class="buttons">
+        <a class="button main" data-repo="/issues/new?template=made-something.yml" hidden>Show what you made</a>
+      </div>
+      <p class="small">The button opens a short form on GitHub. You need a free account there.</p>
+    </div>
+  </section>
+
   <section class="band mango" id="add">
     <div class="wide add">
       <div>
@@ -169,7 +181,7 @@
 
 <footer class="band grape">
   <div class="wide foot">
-    <p>JuiceJar is free to use in any game, also paid ones, under the MIT license.</p>
+    <p>JuiceJar is free to use in any game, website or video, also paid ones, under the MIT license.</p>
     <p><a href="llms.txt">Guide for AI tools</a><a data-repo="" hidden>Code on GitHub</a></p>
   </div>
 </footer>
