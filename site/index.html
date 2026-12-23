@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JuiceJar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free effects that make browser games feel good: explosions, screen shake, hit stop, coins and more. For Canvas and Three.js. Copy them into your game or hand them to your AI.">
+<meta name="theme-color" content="#ffc22e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Ccircle cx='20' cy='25' r='18' fill='%23ff8f1f'/%3E%3Cellipse cx='26' cy='6' rx='8' ry='4' transform='rotate(-28 26 6)' fill='%233fae4a'/%3E%3Cellipse cx='14' cy='23' rx='2.6' ry='4' fill='%2335133f'/%3E%3Cellipse cx='26' cy='23' rx='2.6' ry='4' fill='%2335133f'/%3E%3Cpath d='M15 31q5 4 10 0' fill='none' stroke='%2335133f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#effects">Skip to the effects</a>
+
+<header class="top wide">
+  <a class="logo" href="#top">
+    <svg viewBox="0 0 40 44" aria-hidden="true"><circle cx="20" cy="25" r="18" fill="#ff8f1f"/><circle cx="20" cy="25" r="17" fill="none" stroke="#e8650c" stroke-width="2"/><ellipse cx="26" cy="6" rx="8" ry="4" transform="rotate(-28 26 6)" fill="#2f8f3d"/><ellipse cx="14" cy="23" rx="2.6" ry="4" fill="#35133f"/><ellipse cx="26" cy="23" rx="2.6" ry="4" fill="#35133f"/><path d="M15 31q5 4 10 0" fill="none" stroke="#35133f" stroke-width="2.4" stroke-linecap="round"/></svg>
+    JuiceJar
+  </a>
+  <nav aria-label="Main">
+    <a href="#effects">Effects</a>
+    <a href="#three-d">3D</a>
+    <a href="#use">Use it</a>
+    <a href="#add">Add yours</a>
+    <a data-repo="" hidden>GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero wide">
+    <div class="hero-words">
+      <h1>Free effects that make your game feel good</h1>
+      <p>It's the same game either way. Flip the switch and feel the difference.</p>
+    </div>
+    <div class="cabinet">
+      <div class="deck">
+        <label class="lever">
+          <input type="checkbox" role="switch" id="juice" checked>
+          <span class="track"><span class="knob-dot"></span></span>
+          <span class="lever-text">Juice is <span id="juice-state">on</span></span>
+        </label>
+        <p>Move with your mouse, your finger or the arrow keys.</p>
+        <button id="pause" class="quiet">Pause</button>
+      </div>
+      <canvas id="game" tabindex="0" role="application" aria-label="Brick breaker game. Move with the left and right arrow keys."></canvas>
+    </div>
+  </section>
+
+  <section class="band paper" id="effects">
+    <div class="wide">
+      <h2>Try an effect</h2>
+      <p class="lead">Pick one, play with the settings, then copy it into your game.</p>
+      <div class="bench">
+        <div id="tiles" role="radiogroup" aria-label="Effects"></div>
+        <div class="show">
+          <div class="stage-box">
+            <canvas id="stage" role="img" aria-label="A small scene that plays the chosen effect"></canvas>
+            <button id="replay" class="quiet">Play again</button>
+          </div>
+          <div class="which">
+            <h3 id="effect-title"></h3>
+            <p id="effect-about"></p>
+            <p id="effect-author" class="small"></p>
+          </div>
+        </div>
+        <div class="settings">
+          <form id="knobs" aria-label="Settings"></form>
+          <button id="reset" class="quiet">Reset settings</button>
+        </div>
+        <div class="take">
+          <fieldset class="engines">
+            <legend>My game uses</legend>
+            <label><input type="radio" name="engine" value="canvas" checked><span>Canvas</span></label>
+            <label><input type="radio" name="engine" value="three"><span>Three.js</span></label>
+          </fieldset>
+          <pre tabindex="0" aria-label="Example code"><code id="example"></code></pre>
+          <div class="buttons">
+            <button id="copy-ai" class="main">Copy for AI</button>
+            <button id="copy-code">Copy code</button>
+          </div>
+          <p class="small">Copy for AI gives you one message with the full code and instructions. Paste it into Claude, Cursor or any other AI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band grape" id="three-d">
+    <div class="wide three-words">
+      <h2>They work in 3D too</h2>
+      <p class="lead">Smash some fruit. This is a Three.js scene using the same effects.</p>
+    </div>
+    <p id="scene-note" class="wide">Getting the fruit ready…</p>
+    <canvas id="scene" tabindex="0" role="application" aria-label="Five pieces of fruit on a table in 3D. Press Enter to smash one."></canvas>
+  </section>
+
+  <section class="band paper" id="use">
+    <div class="wide">
+      <h2>Put it in your game</h2>
+      <div class="ways">
+        <div>
+          <h3>With an AI</h3>
+          <ol>
+            <li>Pick an effect above and press <b>Copy for AI</b>.</li>
+            <li>Paste it into the chat where you build your game.</li>
+            <li>Say when it should happen, like “when an enemy dies”.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>By hand</h3>
+          <p>JuiceJar is one file with no dependencies. Copy it into your game's folder and import the effects you want.</p>
+          <div class="buttons">
+            <button id="copy-canvas">Copy juicejar.js</button>
+            <button id="copy-three">Copy juicejar-three.js</button>
+          </div>
+        </div>
+      </div>
+      <div class="mix">
+        <div>
+          <h3>What goes well together</h3>
+          <p>Save the shaking and freezing for big moments. If every hit shakes the screen, nothing feels big.</p>
+        </div>
+        <dl class="recipes">
+          <div><dt>An enemy gets hit</dt><dd><a href="#hit-flash">Hit flash</a><a href="#damage-number">Damage number</a><a href="#sparks">Sparks</a></dd></div>
+          <div><dt>An enemy dies</dt><dd><a href="#hit-stop">Hit stop</a><a href="#explosion">Explosion</a><a href="#shake">Screen shake</a></dd></div>
+          <div><dt>The hero lands</dt><dd><a href="#squash">Squash and stretch</a><a href="#shockwave">Shockwave</a></dd></div>
+          <div><dt>Something breaks</dt><dd><a href="#shatter">Shatter</a><a href="#hit-stop">Hit stop</a></dd></div>
+          <div><dt>You earn something</dt><dd><a href="#coin-burst">Coin burst</a><a href="#damage-number">Damage number</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band mango" id="add">
+    <div class="wide add">
+      <div>
+        <h2>Add your own effect</h2>
+        <p class="lead">Every effect is one small file. When yours is added, your name goes next to it.</p>
+        <ol>
+          <li>Copy the starter message, paste it into your AI and describe your idea.</li>
+          <li>Try it on your computer until it feels right.</li>
+          <li>Send the file on GitHub. You can do that in your browser.</li>
+        </ol>
+        <div class="buttons">
+          <button id="copy-starter" class="main">Copy the starter message</button>
+          <a class="button" data-repo="/blob/main/CONTRIBUTING.md" hidden>Read the full guide</a>
+        </div>
+      </div>
+      <div class="credits">
+        <h3>People who added effects</h3>
+        <ul id="makers"><li>Nobody yet. Yours could be the first name here.</li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band grape">
+  <div class="wide foot">
+    <p>JuiceJar is free to use in any game, also paid ones, under the MIT license.</p>
+    <p><a href="llms.txt">Guide for AI tools</a><a data-repo="" hidden>Code on GitHub</a></p>
+  </div>
+</footer>
+
+<dialog id="manual" aria-labelledby="manual-title">
+  <h2 id="manual-title">Copy it by hand</h2>
+  <p>Your browser didn't let the button copy. The text below is selected, so copy it with Ctrl+C, Cmd+C or a long press.</p>
+  <textarea id="manual-text" readonly rows="10" aria-label="Text to copy"></textarea>
+  <button id="manual-close" class="main">Close</button>
+</dialog>
+<p id="said" class="unseen" aria-live="polite"></p>
+<noscript><p class="wide">JuiceJar needs JavaScript to show the effects.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
