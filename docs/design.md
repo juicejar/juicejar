@@ -23,7 +23,7 @@ That one rule gives us most of what we want:
 - One file works in 2D and 3D.
 - The same effect with the same seed always looks the same, so it can be tested.
 - It looks the same at 30 fps and 144 fps.
-- A contributor cannot break someone's game, because an effect has nothing to break.
+- An effect that only returns numbers can break very little in someone's game. A person still reads every new one, because the test cannot find every trick.
 
 ## Approaches we looked at
 
@@ -39,7 +39,7 @@ That one rule gives us most of what we want:
 - An effect file imports only `../core.js` and never touches the page, the network or storage.
 - People who ask their device for less motion get a calm version automatically.
 - At most three full-screen flashes per second, because faster flashing can trigger seizures.
-- The library stays MIT and free. Effects sent in by contributors are never sold.
+- The library stays MIT and free. A free effect stays free forever, and we never move one into something paid. Later, makers may sell new effects of their own.
 
 ## Not in version 1
 

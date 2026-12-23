@@ -10,7 +10,14 @@ const files = readdirSync(folder).filter((file) => file.endsWith('.js'))
 const DEMOS = ['hit', 'break', 'jump', 'collect']
 const KINDS = ['circle', 'rect', 'ring', 'text']
 const HEX = /^#[0-9a-f]{6}$/i
-const NOT_ALLOWED = /\b(document|window|globalThis|self|fetch|XMLHttpRequest|WebSocket|eval|Function|localStorage|sessionStorage|indexedDB|navigator|process|require|setTimeout|setInterval|requestAnimationFrame|Date|performance|Math\.random)\b|import\s*\(/
+const NOT_ALLOWED = /\b(document|window|globalThis|self|fetch|XMLHttpRequest|WebSocket|eval|Function|localStorage|sessionStorage|indexedDB|navigator|process|require|setTimeout|setInterval|requestAnimationFrame|Date|performance|constructor|Math\.random)\b|import\s*\(/
+
+// This catches mistakes and the trick below. It cannot find every trick, so a person still reads every file.
+const forbiddenWord = (source) => source.replace(/\/\/.*$/gm, '').match(NOT_ALLOWED)?.[0]
+
+test('a file that reaches for the whole page without naming it is stopped', () => {
+  assert.equal(forbiddenWord("const page = [].map.constructor('return this')()"), 'constructor')
+})
 
 test('version 1 has its ten effects', () => {
   const first = ['shake', 'hit-stop', 'hit-flash', 'squash', 'damage-number', 'explosion', 'shatter', 'shockwave', 'sparks', 'coin-burst']
@@ -27,8 +34,8 @@ for (const file of files) {
     const imports = [...code.matchAll(/^\s*import\b.*$/gm)].map((match) => match[0].trim())
     assert.equal(imports.length, 1, 'use one import line')
     assert.match(imports[0], /^import \{[^}]+\} from '\.\.\/core\.js'$/, "import only from '../core.js'")
-    const bad = code.match(NOT_ALLOWED)
-    assert.equal(bad, null, `an effect may not use ${bad?.[0]}`)
+    const bad = forbiddenWord(source)
+    assert.equal(bad, undefined, `an effect may not use ${bad}`)
     assert.ok(source.split('\n').length <= 120, 'keep it under 120 lines')
   })
 

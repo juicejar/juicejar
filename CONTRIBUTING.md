@@ -39,7 +39,7 @@ The test tells you in plain words what to fix.
 
 **With git:** make a branch, add your file and open a pull request as usual.
 
-After that, the tests run by themselves and a person looks at your effect. Once it is in, the website updates on its own.
+After that, a person reads your file and the tests run. One file is enough. Once it is in, the website updates on its own, and we add your effect to the README and take it off the wanted list.
 
 ## What gets added
 
@@ -83,7 +83,7 @@ Shapes look like this. Positions are pixels from the middle of the effect, and `
 
 ## Two rules for everyone's sake
 
-- **Effects only work out numbers.** No `document`, no `fetch`, no timers. That keeps every effect safe to use, and the test checks it.
+- **Effects only work out numbers.** No `document`, no `fetch`, no timers, because your effect runs inside other people's games. The test catches common mistakes, and a person reads every file before it goes in.
 - **No fast flashing.** It can trigger seizures, so an effect may flash the screen only once.
 
 Be kind to each other in issues and reviews. Everybody's first effect is a bit wobbly.

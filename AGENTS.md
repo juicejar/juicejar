@@ -39,6 +39,7 @@ Good game feel is quick at the start and soft at the end. Use `ease.out` for thi
 3. Run `npm test` and try it on the website with every slider at both ends.
 4. Be friendly and specific. Many contributors are sending their first pull request ever. Prefer "try 300 instead of 600 ms, it will feel snappier" over "too slow".
 5. Do not merge changes that only fix spaces or reword a comment to get listed.
+6. After merging, add the effect to the table in `README.md` and take it off `docs/wanted.md`, if the pull request did not do that.
 
 ## Changing the core or an adapter
 
@@ -50,5 +51,5 @@ Every copy starts with the version from `package.json`. Raise it when you merge 
 
 ## Promises to users
 
-- The library stays MIT and free. Effects from contributors are never moved into something paid.
+- The library stays MIT and free. A free effect stays free forever, and we never move one into something paid. Later, makers may sell new effects of their own.
 - At most three full-screen flashes per second, and a calm version for people who want less motion.
