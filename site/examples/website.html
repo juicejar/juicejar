@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JuiceJar on a website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A small shop with JuiceJar effects: the button pops, coins fly to the cart and a wrong code shakes the page.">
+<style>
+:root { color-scheme: light dark; --ink: light-dark(#2b2118, #f6ead9); --paper: light-dark(#fffaf0, #1d1611); --card: light-dark(#ffffff, #2a2019); --line: light-dark(#eadfc9, #47382b); --leaf: #1f7a3d }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 system-ui, sans-serif }
+header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--line) }
+#cart { padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; font-weight: 600 }
+main { max-width: 860px; margin: auto; padding: 48px 24px 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 48px; align-items: center }
+svg { width: 100%; max-height: 380px }
+h1 { margin: 0; font-size: 40px; line-height: 1.1 }
+p { margin: 12px 0 }
+#price { font-size: 26px; font-weight: 700 }
+button, input { font: inherit; border-radius: 12px; padding: 12px 20px; border: 1px solid var(--line); background: var(--card); color: inherit }
+button { cursor: pointer; font-weight: 600 }
+#buy { background: var(--leaf); border-color: var(--leaf); color: #ffffff; padding: 16px 28px }
+form { margin-top: 36px }
+form div { display: flex; gap: 10px; margin-top: 6px }
+input { flex: 1; min-width: 0 }
+#answer { min-height: 1.5em }
+footer { padding: 24px; text-align: center; border-top: 1px solid var(--line) }
+a { color: inherit }
+</style>
+</head>
+<body>
+<header>
+  <b>The juice shop</b>
+  <span id="cart">Cart: <span id="count" aria-live="polite">0</span></span>
+</header>
+
+<main>
+  <svg viewBox="0 0 240 300" role="img" aria-label="A bottle of orange juice">
+    <rect x="92" y="18" width="56" height="30" rx="8" fill="#1f7a3d"/>
+    <path d="M98 48h44v26q34 16 34 60v124q0 26-26 26H90q-26 0-26-26V134q0-44 34-60z" fill="#ff9a1f"/>
+    <rect x="64" y="146" width="112" height="84" fill="#fff4dc"/>
+    <circle cx="120" cy="190" r="27" fill="#ff7a1a"/>
+    <ellipse cx="133" cy="163" rx="12" ry="6" transform="rotate(-28 133 163)" fill="#1f7a3d"/>
+  </svg>
+  <div>
+    <h1>Orange juice</h1>
+    <p>Pressed this morning, one liter.</p>
+    <p id="price">$4</p>
+    <button id="buy">Add to cart</button>
+    <form id="voucher">
+      <label for="code">Voucher code</label>
+      <div><input id="code" autocomplete="off" placeholder="Try JUICE, or a wrong one"><button>Use it</button></div>
+      <p id="answer" aria-live="polite"></p>
+    </form>
+  </div>
+</main>
+
+<footer>This shop sells nothing. It shows <a href="../#effects">JuiceJar effects</a> on a normal website. All the code is in this page.</footer>
+
+<script type="module">
+import { createPageJuice, coinBurst, damageNumber, hitFlash, shake, squash } from '../juicejar-page.js'
+
+const juice = createPageJuice()
+const find = (selector) => document.querySelector(selector)
+let bottles = 0
+
+find('#buy').addEventListener('click', () => {
+  juice.play(squash, { target: find('#buy') })
+  juice.play(coinBurst, { at: find('#buy'), to: find('#cart') })
+  find('#count').textContent = ++bottles
+})
+
+find('#voucher').addEventListener('submit', (event) => {
+  event.preventDefault() // stay on this page
+  const right = find('#code').value.trim().toUpperCase() === 'JUICE'
+  find('#answer').textContent = right ? 'You pay $1 less.' : 'We don\'t know this code.'
+  find('#price').textContent = right ? '$3' : '$4'
+  if (right) {
+    juice.play(damageNumber, { at: find('#price'), text: '-$1', color: '#2fae5a' })
+  } else {
+    juice.play(hitFlash, { target: find('#code'), color: '#ff3355' })
+    juice.play(shake, { strength: 8 })
+  }
+})
+</script>
+</body>
+</html>

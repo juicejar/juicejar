@@ -1,4 +1,4 @@
-// Writes llms.txt: everything an AI needs to add JuiceJar to someone's game.
+// Writes llms.txt: everything an AI needs to add JuiceJar to someone's game or website.
 import { explain, exportName, homeOf } from './bundle.mjs'
 
 const setting = ([key, param]) => `  - ${key}: ${explain(param)}`
@@ -11,10 +11,11 @@ Free effects that make browser games feel good. MIT license, no dependencies, on
 
 - Canvas 2D games: ${home}juicejar.js
 - Three.js games: ${home}juicejar-three.js (WebGLRenderer, Three.js r160 or newer)
+- Websites: ${home}juicejar-page.js
 
-Download the file into the game's folder, then import from it. Do not rewrite the library.
+Download the file into the project's folder, then import from it. Do not rewrite the library.
 
-If the game is one HTML file, or people may open it with a double-click, the browser will not load a second file. Then put the whole code at the top of the game's own script instead, and leave out the import. If that script is not a \`<script type="module">\`, also leave out every \`export\`. If a name is now used twice, rename the one in the game.
+If the project is one HTML file, or people may open it with a double-click, the browser will not load a second file. Then put the whole code at the top of the project's own script instead, and leave out the import. If that script is not a \`<script type="module">\`, also leave out every \`export\`. If a name is now used twice, rename the one in the project.
 
 ## Canvas 2D
 
@@ -70,9 +71,27 @@ juice.play(explosion, { at: enemy.position })
 juice.play(hitFlash, { target: enemy }) // target is an Object3D, no extra drawing needed
 \`\`\`
 
+## Websites
+
+\`\`\`js
+import { createPageJuice, coinBurst, squash } from './juicejar-page.js'
+
+const juice = createPageJuice()
+
+button.addEventListener('click', () => {
+  juice.play(squash, { target: button })
+  juice.play(coinBurst, { at: button, to: cart })
+})
+\`\`\`
+
+- It runs and draws by itself. Add no loop and no canvas, and don't call update() or draw().
+- at, to and target can be anything on the page, such as a button. A click event works as at too.
+- A link or a span only moves with \`display: inline-block\`.
+- When the screen shakes, only \`<main>\` moves. If the page has none, say what should move: \`createPageJuice({ shakes: element })\`. Don't pick a part with a menu that stays in place.
+
 ## Good to know
 
-- x and y are pixels in your game. y points down. Angles are in degrees: 0 is right, 90 is down.
+- x and y are pixels in your game, or in the window of a website. y points down. Angles are in degrees: 0 is right, 90 is down.
 - Colors must look like #ff8800.
 - Put hitStop and shake on big hits only. If every hit shakes the screen, nothing feels big.
 - People who ask their device for less motion get a calm version. You can also set juice.calm = true.

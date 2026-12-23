@@ -4,9 +4,9 @@ Free effects that make browser games feel good.
 
 ![The same small game, first plain and then with JuiceJar effects switched on](docs/preview.gif)
 
-**[Play with all the effects](https://juicejar.github.io/juicejar/)**, change them, then copy them into your game or hand them to your AI.
+**[Play with all the effects](https://juicejar.github.io/juicejar/)**, change them, then copy them into your game or website, or hand them to your AI.
 
-- Works with Canvas 2D and Three.js games
+- Works with Canvas 2D and Three.js games, and on websites
 - One file, no dependencies, 9 KB zipped
 - Looks the same at 30 and 144 frames per second
 - Has a calm version for people who asked their device for less motion
@@ -67,6 +67,26 @@ renderer.setAnimationLoop(loop)
 juice.play(explosion, { at: enemy.position })
 juice.play(hitFlash, { target: enemy })
 ```
+
+</details>
+
+<details>
+<summary>Websites</summary>
+
+Save [juicejar-page.js](https://juicejar.github.io/juicejar/juicejar-page.js) next to your page. You need no loop and no canvas. See it [in a small shop](https://juicejar.github.io/juicejar/examples/website.html).
+
+```js
+import { createPageJuice, coinBurst, squash } from './juicejar-page.js'
+
+const juice = createPageJuice()
+
+button.addEventListener('click', () => {
+  juice.play(squash, { target: button })
+  juice.play(coinBurst, { at: button, to: cart })
+})
+```
+
+`at`, `to` and `target` can be anything on your page. When the screen shakes, only `<main>` moves. If your page has none, say what should: `createPageJuice({ shakes: element })`.
 
 </details>
 

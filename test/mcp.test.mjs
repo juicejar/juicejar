@@ -93,7 +93,7 @@ test('list_effects shows every effect with its preview and all its settings', as
 
 test('get_effects says where to download the file, with the same words as the website', async () => {
   const picks = ['explosion', 'hit-flash'].map((name) => ({ effect: effects.find((effect) => effect.name === name), values: {} }))
-  for (const [project, file] of Object.entries({ canvas: 'juicejar.js', three: 'juicejar-three.js' })) {
+  for (const [project, file] of Object.entries({ canvas: 'juicejar.js', three: 'juicejar-three.js', website: 'juicejar-page.js' })) {
     const result = await call('get_effects', { effects: ['explosion', 'hit-flash'], project })
     assert.equal(result.isError, false)
     assert.equal(textOf(result), promptForAi(picks, project, { withCode: false }))
@@ -119,7 +119,7 @@ test('a wrong name gets an answer with the right names', async () => {
   }
   for (const args of [{ effects: ['shake'], project: 'unity' }, { effects: ['shake'] }, undefined]) {
     const result = await call('get_effects', args)
-    assert.ok(result.isError && /canvas, three/.test(textOf(result)), JSON.stringify(args))
+    assert.ok(result.isError && /canvas, three, website/.test(textOf(result)), JSON.stringify(args))
   }
 })
 

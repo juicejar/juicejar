@@ -1,4 +1,4 @@
-// Builds everything into dist/: the website and the two library files. Plain Node, nothing to install.
+// Builds everything into dist/: the website and the three library files. Plain Node, nothing to install.
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -35,6 +35,7 @@ export async function build(out) {
     core: await read('src/core.js'),
     canvas: await read('src/canvas.js'),
     three: await read('src/three.js'),
+    page: `${await read('src/canvas.js')}\n${await read('src/page.js')}`, // a page draws with the canvas part
     template: await read('src/effects/_template.js'),
     effects: await readEffects(),
   }
@@ -46,11 +47,13 @@ export async function build(out) {
   const save = (name, text) => writeFile(join(out, name), text)
   await save('juicejar.js', library('canvas'))
   await save('juicejar-three.js', library('three'))
+  await save('juicejar-page.js', library('page'))
   await save('sources.js', `export default ${JSON.stringify(sources, null, 1)}\n`)
   await save('bundle.js', await read('scripts/bundle.mjs'))
   const { effects } = await import(`${pathToFileURL(join(out, 'juicejar.js'))}?${Date.now()}`)
   await save('juicejar.d.ts', banner(sources) + hintsForEditors({ adapter: 'canvas', effects }))
   await save('juicejar-three.d.ts', banner(sources) + hintsForEditors({ adapter: 'three', effects }))
+  await save('juicejar-page.d.ts', banner(sources) + hintsForEditors({ adapter: 'page', effects }))
   await save('llms.txt', guideForAi({ effects, repo: sources.repo }))
   return { effects: effects.length, repo: sources.repo }
 }

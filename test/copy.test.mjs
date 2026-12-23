@@ -104,7 +104,7 @@ async function works(code, engine, where) {
 test('every copy starts with its version, its license and where it came from', () => {
   const { version } = JSON.parse(read(new URL('../package.json', import.meta.url)))
   const line = `// JuiceJar ${version}, MIT license. https://github.com/juicejar/juicejar\n`
-  for (const [engine, file] of Object.entries({ canvas: 'juicejar.js', three: 'juicejar-three.js' })) {
+  for (const [engine, file] of Object.entries({ canvas: 'juicejar.js', three: 'juicejar-three.js', website: 'juicejar-page.js' })) {
     assert.equal(wholeLibrary(engine).split('\n')[0] + '\n', line, `the button that copies ${file}`)
     assert.equal(wholeLibrary(engine), read(join(site, file)), `the button must copy exactly what is in ${file}`)
     for (const effect of effects) {

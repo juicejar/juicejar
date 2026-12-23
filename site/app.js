@@ -55,6 +55,7 @@ openFromLink()
 
 find('#copy-canvas').addEventListener('click', (event) => onCopy(event.currentTarget, wholeLibrary('canvas')))
 find('#copy-three').addEventListener('click', (event) => onCopy(event.currentTarget, wholeLibrary('three')))
+find('#copy-website').addEventListener('click', (event) => onCopy(event.currentTarget, wholeLibrary('website')))
 find('#copy-starter').addEventListener('click', (event) => onCopy(event.currentTarget, starterPrompt()))
 find('#manual-close').addEventListener('click', () => find('#manual').close())
 

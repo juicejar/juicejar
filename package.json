@@ -10,7 +10,7 @@
     "url": "git+https://github.com/juicejar/juicejar.git"
   },
   "engines": { "node": ">=22" },
-  "files": ["dist/juicejar.js", "dist/juicejar.d.ts", "dist/juicejar-three.js", "dist/juicejar-three.d.ts", "src"],
+  "files": ["dist/juicejar.js", "dist/juicejar.d.ts", "dist/juicejar-three.js", "dist/juicejar-three.d.ts", "dist/juicejar-page.js", "dist/juicejar-page.d.ts", "src"],
   "exports": {
     ".": {
       "types": "./dist/juicejar.d.ts",
@@ -19,6 +19,10 @@
     "./three": {
       "types": "./dist/juicejar-three.d.ts",
       "default": "./dist/juicejar-three.js"
+    },
+    "./page": {
+      "types": "./dist/juicejar-page.d.ts",
+      "default": "./dist/juicejar-page.js"
     }
   },
   "scripts": {

@@ -81,6 +81,24 @@ juice.play(hitFlash, { target: goblin.position }) // wrong
 juice.play(explosion, { at: goblin, color: 0xff8800 }) // wrong
 juice.draw() // wrong
 `,
+  'website.ts': `
+import { coinBurst, createPageJuice, shake, squash } from 'juicejar/page'
+
+declare const button: HTMLButtonElement
+const cart = document.querySelector('#cart') // may be null
+const juice = createPageJuice({ shakes: document.querySelector('#content'), calm: false })
+juice.play(squash, { target: button, amount: 0.4 })
+juice.play(coinBurst, { at: button, to: cart, count: 5 })
+juice.play(shake)
+button.addEventListener('click', (event) => juice.play(coinBurst, { at: event, to: cart }))
+juice.clear()
+
+juice.play(squash, { target: button, amountt: 0.4 }) // wrong
+juice.play(squash, { target: '#buy' }) // wrong
+juice.update(16) // wrong
+juice.draw() // wrong
+createPageJuice({ background: '#1b1030' }) // wrong
+`,
   'own-effect.ts': read('src/effects/_template.js').replace("'../core.js'", "'juicejar'"),
   'own-effect-game.ts': `
 import { createCanvasJuice, defineEffect } from 'juicejar'
@@ -132,7 +150,7 @@ for (const name of Object.keys(code)) {
   })
 }
 
-for (const [name, place] of [['juicejar', 'juicejar.js'], ['juicejar-three', 'juicejar-three.js']]) {
+for (const [name, place] of [['juicejar', 'juicejar.js'], ['juicejar-three', 'juicejar-three.js'], ['juicejar-page', 'juicejar-page.js']]) {
   test(`${name}.d.ts: has no mistakes and knows everything in ${place}`, needs, async () => {
     const file = `${installed}/dist/${name}.d.ts`
     const program = open().getProgram()

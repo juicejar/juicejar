@@ -1,4 +1,4 @@
-// Writes the hints that code editors show while you type: juicejar.d.ts and juicejar-three.d.ts.
+// Writes the hints that code editors show while you type: a .d.ts file for each library file.
 // The effects describe themselves, so a new effect needs no work here.
 // The rest is written by hand. When the core or an adapter changes, change it here too.
 import { explain, exportName } from './bundle.mjs'
@@ -300,6 +300,38 @@ export interface ThreeJuice extends Juice<Place3D> {
 /** Effects for a Three.js game. */
 export function createThreeJuice(options: ThreeOptions): ThreeJuice`
 
+const PAGE = `/** Something on your page, for example a button. null does nothing, so a wrong name doesn't break your page. */
+export type PageElement = { getBoundingClientRect(): { readonly left: number; readonly top: number; readonly width: number; readonly height: number } } | null
+
+/** Where an effect plays on your page. */
+export interface PagePlace {
+  /** Pixels from the left of the window. */
+  x?: number
+  /** Pixels from the top of the window. */
+  y?: number
+  /** Something on your page, or a place in the window such as a click event. */
+  at?: PageElement | Point
+  /** Where things fly to, for example the cart. */
+  to?: PageElement | Point
+  /** The thing on your page that is moved, squashed or colored. */
+  target?: PageElement
+}
+
+export interface PageOptions extends JuiceOptions {
+  /** The part that moves when the screen shakes. Default is <main>. Don't pick a part with a menu that stays in place. */
+  shakes?: PageElement
+  /** The font of numbers that pop up. */
+  font?: string
+}
+
+/** It runs and draws by itself, so you need no loop. */
+export type PageJuice = Omit<Juice<PagePlace>, 'update'>
+
+/** Effects for a website. */
+export function createPageJuice(options?: PageOptions): PageJuice`
+
+const ADAPTERS = { canvas: CANVAS, three: THREE, page: `${CANVAS}\n\n${PAGE}` }
+
 const isColor = (value) => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value)
 
 function kindOf(value) {
@@ -314,5 +346,5 @@ const hint = ({ name, about, params }) =>
 
 export function hintsForEditors({ adapter, effects }) {
   const list = '/** Every effect, in the order of the website. */\nexport const effects: Effect<any>[]'
-  return `${[CORE, adapter === 'three' ? THREE : CANVAS, ...effects.map(hint), list].join('\n\n')}\n`
+  return `${[CORE, ADAPTERS[adapter], ...effects.map(hint), list].join('\n\n')}\n`
 }

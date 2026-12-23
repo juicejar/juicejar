@@ -50,7 +50,7 @@
   <section class="band paper" id="effects">
     <div class="wide">
       <h2>Try an effect</h2>
-      <p class="lead">Pick one, play with the settings, then copy it into your game.</p>
+      <p class="lead">Pick one, play with the settings, then copy it into your game or website.</p>
       <div class="bench">
         <div id="tiles" role="radiogroup" aria-label="Effects"></div>
         <div class="show">
@@ -70,9 +70,10 @@
         </div>
         <div class="take">
           <fieldset class="engines">
-            <legend>My game uses</legend>
-            <label><input type="radio" name="engine" value="canvas" checked><span>Canvas</span></label>
-            <label><input type="radio" name="engine" value="three"><span>Three.js</span></label>
+            <legend>I'm making</legend>
+            <label><input type="radio" name="engine" value="canvas" checked><span>Canvas game</span></label>
+            <label><input type="radio" name="engine" value="three"><span>Three.js game</span></label>
+            <label><input type="radio" name="engine" value="website"><span>Website</span></label>
           </fieldset>
           <pre tabindex="0" aria-label="Example code"><code id="example"></code></pre>
           <div class="buttons">
@@ -96,22 +97,23 @@
 
   <section class="band paper" id="use">
     <div class="wide">
-      <h2>Put it in your game</h2>
+      <h2>Put it in your game or website</h2>
       <div class="ways">
         <div>
           <h3>With an AI</h3>
           <ol>
             <li>Pick an effect above and press <b>Copy for AI</b>.</li>
-            <li>Paste it into the chat where you build your game.</li>
-            <li>Say when it should happen, like “when an enemy dies”.</li>
+            <li>Paste it into the chat where you build your game or website.</li>
+            <li>Say when it should happen, like “when an enemy dies” or “when I press Buy”.</li>
           </ol>
         </div>
         <div>
           <h3>By hand</h3>
-          <p>JuiceJar is one file with no dependencies. Copy it into your game's folder and import the effects you want.</p>
+          <p>JuiceJar is one file with no dependencies. Copy it into your folder and import the effects you want. This is how it looks <a href="examples/website.html">on a website</a>.</p>
           <div class="buttons">
             <button id="copy-canvas">Copy juicejar.js</button>
             <button id="copy-three">Copy juicejar-three.js</button>
+            <button id="copy-website">Copy juicejar-page.js</button>
           </div>
         </div>
       </div>

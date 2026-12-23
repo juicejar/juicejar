@@ -16,6 +16,7 @@ Plain Node 22 or newer. Do not add dependencies or a bundler.
 |---|---|
 | `src/core.js` | Runs effects, adds their numbers together, limits shaking and flashing. Never draws |
 | `src/canvas.js`, `src/three.js` | Draw what the core worked out. They put everything back after drawing |
+| `src/page.js` | The same for websites. It draws above the page, moves real buttons, and never changes their styles |
 | `src/effects/*.js` | One effect per file. Only numbers, only imports `../core.js` |
 | `scripts/bundle.mjs` | Joins parts into one file. Runs in Node and on the website |
 | `scripts/guide.mjs` | Writes `llms.txt`, the guide for AI tools |
@@ -45,7 +46,7 @@ Good game feel is quick at the start and soft at the end. Use `ease.out` for thi
 
 ## Changing the core or an adapter
 
-Write the failing test first. Keep the public names stable: `createJuice`, `createCanvasJuice`, `createThreeJuice`, `play`, `update`, `draw`, `sprite`, `render`, `look`, `clear`, `calm`. Games already use them.
+Write the failing test first. Keep the public names stable: `createJuice`, `createCanvasJuice`, `createThreeJuice`, `createPageJuice`, `play`, `update`, `draw`, `sprite`, `render`, `look`, `clear`, `calm`. Games already use them.
 
 Describe everything new in `scripts/types.mjs` too. The test finds a forgotten function, but not a forgotten option.
 

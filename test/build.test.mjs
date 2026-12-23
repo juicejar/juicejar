@@ -48,17 +48,20 @@ test('two effects may use the same helper names inside', async () => {
   assert.equal(lib.two.frame().shapes[0].text, 'two')
 })
 
-test('the build makes a website and both library files', async () => {
+test('the build makes a website and all library files', async () => {
   const out = join(folder, 'dist')
   await build(out)
-  for (const file of ['index.html', 'juicejar.js', 'juicejar-three.js', 'llms.txt']) assert.ok(existsSync(join(out, file)), `${file} is missing`)
+  for (const file of ['index.html', 'juicejar.js', 'juicejar-three.js', 'juicejar-page.js', 'llms.txt']) assert.ok(existsSync(join(out, file)), `${file} is missing`)
   const canvas = await import(pathToFileURL(join(out, 'juicejar.js')))
   const three = await import(pathToFileURL(join(out, 'juicejar-three.js')))
+  const page = await import(pathToFileURL(join(out, 'juicejar-page.js')))
   assert.equal(typeof canvas.createCanvasJuice, 'function')
   assert.equal(typeof three.createThreeJuice, 'function')
+  assert.equal(typeof page.createPageJuice, 'function')
   for (const name of effectNames) {
     assert.equal(canvas[exportName(name)]?.name, name)
     assert.equal(three[exportName(name)]?.name, name)
+    assert.equal(page[exportName(name)]?.name, name)
   }
   const guide = readFileSync(join(out, 'llms.txt'), 'utf8')
   for (const name of effectNames) assert.match(guide, new RegExp(`\\b${exportName(name)}\\b`), `llms.txt does not mention ${name}`)
