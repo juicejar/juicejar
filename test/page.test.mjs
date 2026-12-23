@@ -97,12 +97,22 @@ test('a button moves without a loop of your own, and is like before at the end',
   isLikeBefore(page)
   juice.play(effect((time) => ({ target: { x: 3, angle: 0.5, scaleX: 1 + time / 100, scaleY: 0.5 } })), { target: page.button })
   page.next()
-  assert.deepEqual(page.button.moves, [{ translate: '3px 0px', rotate: '0.5rad', scale: '1.16 0.5' }])
+  assert.deepEqual(page.button.moves, [{ translate: '3px 0px', rotate: '0.5rad', scale: '1.16 0.5', overflowAnchor: 'none' }])
   assert.equal(page.layers.size, 1)
   page.next()
   assert.equal(page.button.moves[0].scale, '1.32 0.5')
   assert.ok(page.untilQuiet() < 10)
   isLikeBefore(page)
+})
+
+test('the browser does not scroll the page because something moves', (t) => {
+  const page = openPage(t)
+  const juice = createPageJuice(quiet)
+  juice.play(effect(() => ({ target: { x: 3 }, camera: { x: 5 } })), { target: page.button })
+  for (let i = 0; i < 2; i++) {
+    page.next()
+    assert.deepEqual([page.button, page.main].map(({ moves }) => moves[0].overflowAnchor), ['none', 'none'], 'Firefox scrolls to keep things in place')
+  }
 })
 
 test('at, to and target can be things on the page', (t) => {
@@ -139,7 +149,7 @@ test('what stops first is put back first', (t) => {
   juice.play(effect(() => ({ target: { x: 3 }, camera: { x: 5 } })), { target: page.button })
   juice.play(effect(() => ({ target: { x: 3 } }), { duration: 400 }), { target: page.cart })
   for (let i = 0; i < 8; i++) page.next()
-  assert.deepEqual([page.button.moves.length, page.main.moves.length, page.cart.moves.length], [0, 0, 1])
+  assert.deepEqual([page.button, page.main, page.body, page.cart].map(({ moves }) => moves.length), [0, 0, 0, 1])
   page.untilQuiet()
   assert.equal(page.cart.moves.length, 0)
 })

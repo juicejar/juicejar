@@ -4,10 +4,10 @@ Free effects that make browser games feel good.
 
 ![The same small game, first plain and then with JuiceJar effects switched on](docs/preview.gif)
 
-**[Play with all the effects](https://juicejar.github.io/juicejar/)**, change them, then copy them into your game or website, or hand them to your AI.
+**[Play with all the effects](https://juicejar.github.io/juicejar/)**, change them, then copy them into your game, website or video, or hand them to your AI.
 
-- Works with Canvas 2D and Three.js games, and on websites
-- One file, no dependencies, 9 KB zipped
+- Works with Canvas 2D and Three.js games, on websites and in videos
+- One file, no dependencies, 9 to 11 KB zipped
 - Looks the same at 30 and 144 frames per second
 - Has a calm version for people who asked their device for less motion
 
@@ -87,6 +87,15 @@ button.addEventListener('click', () => {
 ```
 
 `at`, `to` and `target` can be anything on your page. When the screen shakes, only `<main>` moves. If your page has none, say what should: `createPageJuice({ shakes: element })`.
+
+</details>
+
+<details>
+<summary>Videos</summary>
+
+Open [the example](https://juicejar.github.io/juicejar/examples/video.html) and press **Save video**. You get an MP4 file with every picture in it, made in your browser. To make your own, start from [video.js](site/examples/video.js) and [save-video.js](site/examples/save-video.js), or choose **Video** on the website and press **Copy for AI**.
+
+Every picture is worked out from the start, so tools like Remotion can use it too.
 
 </details>
 

@@ -93,13 +93,13 @@ test('list_effects shows every effect with its preview and all its settings', as
 
 test('get_effects says where to download the file, with the same words as the website', async () => {
   const picks = ['explosion', 'hit-flash'].map((name) => ({ effect: effects.find((effect) => effect.name === name), values: {} }))
-  for (const [project, file] of Object.entries({ canvas: 'juicejar.js', three: 'juicejar-three.js', website: 'juicejar-page.js' })) {
+  for (const [project, file] of Object.entries({ canvas: 'juicejar.js', three: 'juicejar-three.js', website: 'juicejar-page.js', video: 'juicejar.js' })) {
     const result = await call('get_effects', { effects: ['explosion', 'hit-flash'], project })
     assert.equal(result.isError, false)
     assert.equal(textOf(result), promptForAi(picks, project, { withCode: false }))
     assert.ok(textOf(result).includes(`${HOME}${file} `), 'the address of the file is missing')
     assert.ok(textOf(result).length < 5000, 'without the code the answer should be short')
-    assert.ok(existsSync(join(site, file)))
+    for (const [, path] of textOf(result).matchAll(/https:\/\/juicejar\.github\.io\/juicejar\/(\S+\.js)/g)) assert.ok(existsSync(join(site, path)), `${path} is not on the website`)
   }
   assert.equal(textOf(await call('get_effects', { effects: 'explosion', project: 'canvas' })), promptForAi(picks.slice(0, 1), 'canvas', { withCode: false }), 'one name without a list is fine too')
 })
@@ -119,7 +119,7 @@ test('a wrong name gets an answer with the right names', async () => {
   }
   for (const args of [{ effects: ['shake'], project: 'unity' }, { effects: ['shake'] }, undefined]) {
     const result = await call('get_effects', args)
-    assert.ok(result.isError && /canvas, three, website/.test(textOf(result)), JSON.stringify(args))
+    assert.ok(result.isError && /canvas, three, website, video/.test(textOf(result)), JSON.stringify(args))
   }
 })
 

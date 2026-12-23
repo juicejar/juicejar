@@ -1,4 +1,4 @@
-// Writes llms.txt: everything an AI needs to add JuiceJar to someone's game or website.
+// Writes llms.txt: everything an AI needs to add JuiceJar to someone's game, website or video.
 import { explain, exportName, homeOf } from './bundle.mjs'
 
 const setting = ([key, param]) => `  - ${key}: ${explain(param)}`
@@ -12,6 +12,7 @@ Free effects that make browser games feel good. MIT license, no dependencies, on
 - Canvas 2D games: ${home}juicejar.js
 - Three.js games: ${home}juicejar-three.js (WebGLRenderer, Three.js r160 or newer)
 - Websites: ${home}juicejar-page.js
+- Videos drawn on a canvas: ${home}juicejar.js and ${home}examples/save-video.js
 
 Download the file into the project's folder, then import from it. Do not rewrite the library.
 
@@ -88,6 +89,14 @@ button.addEventListener('click', () => {
 - at, to and target can be anything on the page, such as a button. A click event works as at too.
 - A link or a span only moves with \`display: inline-block\`.
 - When the screen shakes, only \`<main>\` moves. If the page has none, say what should move: \`createPageJuice({ shakes: element })\`. Don't pick a part with a menu that stays in place.
+
+## Videos
+
+Take ${home}examples/video.js as the pattern.
+
+- drawFrame(ms) draws one picture. It always starts from 0 with \`createCanvasJuice({ seed: 1, calm: false })\`, so pictures can be made in any order. Tools like Remotion need exactly that.
+- juice.update() takes at most 100 milliseconds at a time, so go to a later moment in steps of 100.
+- Save with \`saveVideo({ canvas, drawFrame, seconds: 4, fps: 60 })\` from save-video.js. Don't use MediaRecorder, because it loses pictures.
 
 ## Good to know
 

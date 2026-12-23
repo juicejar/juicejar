@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JuiceJar in a video</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Four seconds of JuiceJar effects that you can save as an MP4 video, right in your browser.">
+<style>
+:root { color-scheme: light dark; --ink: light-dark(#2b2118, #f6ead9); --paper: light-dark(#fffaf0, #1d1611); --line: light-dark(#d9c9ab, #5a4838); --leaf: #1f7a3d }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.5 system-ui, sans-serif }
+main { max-width: 980px; margin: auto; padding: 40px 24px 64px }
+h1 { margin: 0; font-size: 40px; line-height: 1.1 }
+p { margin: 12px 0; max-width: 66ch }
+canvas { display: block; width: 100%; height: auto; border-radius: 16px; background: #3c1549; margin: 24px 0 16px }
+div { display: flex; flex-wrap: wrap; gap: 12px }
+button { font: inherit; font-weight: 600; min-width: 150px; padding: 13px 22px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer }
+button:disabled { cursor: wait; opacity: 0.75 }
+#save { background: var(--leaf); border-color: var(--leaf); color: #ffffff }
+#note { min-height: 1.5em; font-weight: 600 }
+a { color: inherit }
+</style>
+</head>
+<body>
+<main>
+  <h1>Effects in a video</h1>
+  <p>These four seconds are drawn with JuiceJar. You can save them as an MP4 file.</p>
+  <canvas id="video" width="1280" height="720" role="img" aria-label="An orange drops down and explodes into coins, and the coins fly to a counter."></canvas>
+  <div><button id="save">Save video</button><button id="play">Play again</button></div>
+  <p id="note" aria-live="polite"></p>
+  <p>To make your own, choose Video <a href="../#effects">on the JuiceJar page</a> and press Copy for AI. Or start from the code of this page: <a href="video.js">video.js</a> draws every picture, and <a href="save-video.js">save-video.js</a> turns them into a file.</p>
+</main>
+<script type="module">
+import { canvas, drawFrame, FPS, SECONDS } from './video.js'
+import { saveVideo } from './save-video.js'
+
+const save = document.querySelector('#save')
+const again = document.querySelector('#play')
+const note = document.querySelector('#note')
+let playing = 0
+
+function play() {
+  cancelAnimationFrame(playing)
+  const start = performance.now()
+  const next = (now) => {
+    const ms = Math.max(0, now - start)
+    drawFrame(Math.min(ms, SECONDS * 1000))
+    if (ms < SECONDS * 1000) playing = requestAnimationFrame(next)
+  }
+  playing = requestAnimationFrame(next)
+}
+
+again.addEventListener('click', play)
+save.addEventListener('click', async () => {
+  cancelAnimationFrame(playing)
+  save.disabled = again.disabled = true
+  note.textContent = ''
+  try {
+    await saveVideo({
+      canvas, drawFrame, seconds: SECONDS, fps: FPS, name: 'juicejar.mp4',
+      progress: (part) => { save.textContent = `Saving ${Math.round(part * 100)}%` },
+    })
+    note.textContent = 'Saved as juicejar.mp4. Look in your downloads.'
+  } catch (error) {
+    note.textContent = error.message
+  }
+  save.textContent = 'Save video'
+  save.disabled = again.disabled = false
+})
+
+// People who asked their device for less motion start it themselves.
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  again.textContent = 'Play'
+  drawFrame(1200)
+} else {
+  play()
+}
+</script>
+</body>
+</html>

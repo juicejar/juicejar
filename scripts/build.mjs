@@ -36,6 +36,7 @@ export async function build(out) {
     canvas: await read('src/canvas.js'),
     three: await read('src/three.js'),
     page: `${await read('src/canvas.js')}\n${await read('src/page.js')}`, // a page draws with the canvas part
+    saveVideo: await read('site/examples/save-video.js'),
     template: await read('src/effects/_template.js'),
     effects: await readEffects(),
   }

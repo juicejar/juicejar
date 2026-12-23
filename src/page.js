@@ -5,7 +5,7 @@ const isElement = (thing) => typeof thing?.getBoundingClientRect === 'function'
 
 // On a website, a place can also be something on the page. Then its middle counts.
 function middleOf(place) {
-  if (!isElement(place)) return place ?? undefined
+  if (!isElement(place)) return place
   const { left, top, width, height } = place.getBoundingClientRect()
   return { x: left + width / 2, y: top + height / 2 }
 }
@@ -114,7 +114,8 @@ export function createPageJuice({ shakes, ...options } = {}) {
 
   function move(element, { x, y, angle, scaleX, scaleY }) {
     const still = (value) => [value, value]
-    const steps = { translate: still(`${x}px ${y}px`), rotate: still(`${angle}rad`), scale: still(`${scaleX} ${scaleY}`) }
+    // overflowAnchor, because Firefox would scroll the page to keep a moving thing where it was.
+    const steps = { translate: still(`${x}px ${y}px`), rotate: still(`${angle}rad`), scale: still(`${scaleX} ${scaleY}`), overflowAnchor: still('none') }
     if (moved.has(element)) moved.get(element).effect.setKeyframes(steps)
     else moved.set(element, hold(element, steps))
   }

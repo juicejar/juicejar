@@ -1,6 +1,6 @@
 {
   "name": "juicejar",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Free effects that make browser games feel good. Canvas and Three.js, no dependencies.",
   "type": "module",
   "license": "MIT",

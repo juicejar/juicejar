@@ -9,7 +9,7 @@ const HOME = homeOf(sources.repo)
 const NOW = '2026-07-28'
 const OLDER = ['2025-11-25', '2025-06-18', '2025-03-26']
 const INFO = { name: 'juicejar', title: 'JuiceJar', version: sources.version }
-const HELP = 'Free visual effects for browser games and websites. Call list_effects first and show the person the preview links, so they can see an effect before they pick it. Then call get_effects.'
+const HELP = 'Free visual effects for browser games, websites and videos. Call list_effects first and show the person the preview links, so they can see an effect before they pick it. Then call get_effects.'
 const CACHE = { ttlMs: 3_600_000, cacheScope: 'public' } // one hour, because a new effect only arrives with a new version
 const READ_ONLY = { readOnlyHint: true, openWorldHint: false }
 
@@ -24,12 +24,12 @@ const TOOLS = [
   {
     name: 'get_effects',
     title: 'Get effects for a project',
-    description: 'Tells you how to add effects to a project: where to download the one library file and how to use it. To update a project, call it again and replace the file.',
+    description: 'Tells you how to add effects to a project: what to download and how to use it. To update a project, call it again and replace the files.',
     inputSchema: {
       type: 'object',
       properties: {
         effects: { type: 'array', minItems: 1, items: { type: 'string', enum: effects.map((effect) => effect.name) }, description: 'The effects the person picked' },
-        project: { type: 'string', enum: projects, description: 'What the person is making: a game on a 2D canvas, a game with Three.js, or a website' },
+        project: { type: 'string', enum: projects, description: 'What the person is making: a game on a 2D canvas, a game with Three.js, a website, or a video drawn on a canvas' },
         include_code: { type: 'boolean', description: 'Set this to true only if you cannot download files. Then the answer holds the full code.' },
       },
       required: ['effects', 'project'],
